@@ -33,7 +33,7 @@ VALUES
   ('Francis Ford Coppola', 1),
   ('Robert Zemeckis', 4),
   ('Christopher Nolan', 5);
-DROP TABLE "filmes";
+DROP TABLE "realizadores";
 
 DELETE FROM filmes WHERE id = 1;
 

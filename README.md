@@ -6,7 +6,8 @@ Repositório de estudos e exercícios do curso **Banco de Dados SQLite**, da Ori
 
 ## Sobre o curso
 
-O curso apresenta os fundamentos do SQLite em 60 aulas, com aproximadamente 8 horas de vídeo e sem pré-requisitos. Entre os assuntos estudados estão:
+O curso apresenta os fundamentos do SQLite em 60 aulas e sem pré-requisitos.
+Entre os assuntos estudados estão:
 
 - Criação de tabelas e manipulação de dados com `INSERT`, `SELECT`, `UPDATE` e `DELETE`;
 - Tipos de dados, `STRICT`, chaves primárias e chaves estrangeiras;

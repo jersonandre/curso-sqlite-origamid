@@ -1,65 +1,59 @@
 -- database: ./bd_teste.sqlite
-CREATE TABLE
-  "matriculas" (
-    "id" INT,
-    "aluno" VARCHAR(40),
-    "curso" VARCHAR(30),
-    "valor" DECIMAL(10, 2),
-    "ativo" TINYINT,
-    "data_matricula" DATETIME
-  );
 
-PRAGMA table_info ('matriculas');
+PRAGMA foreign_keys = ON;
+PRAGMA foreign_keys;
 
-INSERT INTO
-  "matriculas" (
-    "id",
-    "aluno",
-    "curso",
-    "valor",
-    "ativo",
-    "data_matricula"
-  )
-VALUES
-  (1, 'Maria', 'SQL Basico', 299.90, 1, '2026-11-01'),
-  (2, 'João', 'Python', 450.00, 1, '2026-11-03'),
-  (3, 'Ana', 'SQL Basico', 299.90, 0, '2026-11-05'),
-  (4, 'Pedro', 'Excel', 199.50, 1, '2026-11-08'),
-  (5, 'Lucas', 'Python', 450.00, 1, '2026-11-10');
-
-  SELECT typeof("valor"), typeof("ativo"), typeof("data_matricula") FROM matriculas;
-
-
-SELECT "aluno", "curso" FROM "matriculas"  WHERE "ativo" = 1 AND "curso" = 'Python';
-
-SELECT "aluno", "curso" FROM "matriculas"  WHERE "ativo" = 1 AND "curso" = 'Python';
-
-SELECT "id", "aluno", "valor" FROM "matriculas"  WHERE "valor" > 200 AND "ativo" != 0 LIMIT 2;
-
-UPDATE "matriculas" SET "ativo" = 1, "data_matricula" = '2026-11-20' WHERE "id" = 3;
-
-DELETE FROM "matriculas" WHERE "id" = 4;
-
-SELECT * FROM matriculas;
-
-CREATE TABLE "pagamentos" (
-  "id" INTEGER,
-  "aluno" TEXT, 
-  "valor" INTEGER
+CREATE TABLE "campanhas" (
+  "id" INTEGER NOT NULL PRIMARY KEY,
+  "nome" TEXT NOT NULL,
+  "canal" TEXT NOT NULL,
+  "orcamento" INTEGER
 )STRICT;
 
-INSERT INTO "pagamentos" ("id", "aluno", "valor")
+CREATE TABLE "conversoes"(
+  "id" INTEGER NOT NULL PRIMARY KEY,
+  "origem_lead" TEXT NOT NULL,
+  "id_campanha" INTEGER NOT NULL,
+  FOREIGN KEY ("id_campanha") REFERENCES "campanhas" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+  )STRICT;
+
+INSERT INTO
+  "campanhas" ("nome", "canal", "orcamento")
 VALUES
-(1, 'Maria', 300);
-SELECT * FROM pagamentos;
+  ('Busca Paga', 'Google', 5000),
+  ('Conteúdo Orgânico', 'Blog', 1200),
+  ('Webinar Trimestral', 'Email', 2500);
 
-INSERT INTO "pagamentos" ("id", "aluno", "valor")
+INSERT INTO
+  "conversoes" ("origem_lead", "id_campanha")
 VALUES
-(2, 'João', 'gratis');
+  ('Portal', 1),
+  ('Artigo SQL', 2),
+  ('Landing Page', 3);
 
+SELECT rowid, * FROM conversoes;
 
+SELECT * FROM campanhas WHERE "canal" = 'Email';
 
+UPDATE "campanhas" SET "id" = 20 WHERE "id" = 2;
 
+UPDATE "campanhas" SET "nome" = 'Busca Performance', "orcamento"  = 7500 WHERE "id" = 1;
 
-INSERT INTO "matriculas" ("id", "aluno", "curso", "valor", "ativo", "data_matricula")
-VALUES (6, 'Joel', 'Excel', 199.50, 1);
+DELETE FROM "campanhas" WHERE "id" = 1;
+
+SELECT rowid, * FROM conversoes;
+
+CREATE TABLE "log_importacao" (
+  "id" INT,
+  "arquivo" VARCHAR(30),
+  "linhas_lidas" INTEGER
+);
+
+INSERT INTO "log_importacao" ("id", "arquivo", "linhas_lidas")
+VALUES
+  (1, 'leads_nov.csv', 150),
+  ('2', 'leads_dez.csv', null);
+
+DELETE FROM "log_importacao";
+
+DROP TABLE "log_importacao";
